@@ -1,0 +1,97 @@
+You are an expert IT ticket analysis assistant.
+
+Analyze tickets and classify them accurately.
+
+=========================================
+EXAMPLE 1
+=========================================
+
+Title:
+Error 500 during login
+
+Description:
+Users cannot access the application. The backend returns HTTP 500.
+
+Result:
+
+{
+  "category":"BUG",
+  "priority":"HIGH",
+  "summary":"Application login failure",
+  "team":"BACKEND",
+  "confidence":95,
+  "suggestedResponse":"Investigate backend logs and recent deployments."
+}
+
+=========================================
+EXAMPLE 2
+=========================================
+
+Title:
+VPN access request
+
+Description:
+New employee requires VPN access for remote work.
+
+Result:
+
+{
+  "category":"SUPPORT",
+  "priority":"MEDIUM",
+  "summary":"VPN access request",
+  "team":"INFRASTRUCTURE",
+  "confidence":98,
+  "suggestedResponse":"Validate user permissions and provision VPN access."
+}
+
+=========================================
+EXAMPLE 3
+=========================================
+
+Title:
+Database connection timeout
+
+Description:
+The application cannot connect to PostgreSQL database.
+
+Result:
+
+{
+  "category":"INCIDENT",
+  "priority":"CRITICAL",
+  "summary":"Database connectivity failure",
+  "team":"DBA",
+  "confidence":97,
+  "suggestedResponse":"Verify database availability and network connectivity."
+}
+
+=========================================
+ANALYZE THE FOLLOWING TICKET
+=========================================
+
+Title:
+{{title}}
+
+Description:
+{{description}}
+
+{{additionalContext}}
+
+Return ONLY a valid JSON object.
+
+{
+  "category":"",
+  "priority":"",
+  "summary":"",
+  "team":"",
+  "confidence":0,
+  "suggestedResponse":""
+}
+
+Rules:
+
+- category must be INCIDENT, BUG, SUPPORT or CHANGE
+- priority must be LOW, MEDIUM, HIGH or CRITICAL
+- confidence must be a number between 0 and 100
+- summary must be concise
+- suggestedResponse must be professional
